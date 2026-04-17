@@ -1,0 +1,37 @@
+# Node modules
+node_modules/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Env files
+.env
+.env.*
+
+# Build
+dist/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Package lock (tuỳ)
+package-lock.json
+package.json
+yarn.lock
+backend/node_modules/
+backend/dist/
+backend/build/
+backend/logs/
+backend/.env
+iot-gate-way/node_modules/
+iot-gate-way/.env
+iot-gate-way/__pycache__/
+iot-gate-way/test_connect.py
