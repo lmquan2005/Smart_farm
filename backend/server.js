@@ -22,7 +22,7 @@ app.use(cors({
 })); 
 
 app.use(bodyParser.json()); 
-app.use("/api", activityRoutes);
+app.use("/api/activity-logs", activityRoutes);
 app.use('/api/auth', authRoutes); 
 app.use('/api/zones', zoneRoutes);
 app.use('/api/devices', deviceRoutes);

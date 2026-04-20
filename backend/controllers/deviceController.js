@@ -158,20 +158,21 @@ export const createDevice = async (req, res) => {
         'INSERT INTO control_device (device_id, control_channel, current_state) VALUES (?, ?, ?)',
         [result.insertId, '1', 'off']
       );
-          await logActivity({
-            action: "Create",
-            targetType: "Device",
-            targetId: result.insertId,
-            targetName: name,
-            changes: `Name: ${name}`,
-            user: req.user,
-            deviceName: name,
-            ip: req.ip
-          });
+
     }
     
     await conn.commit();
     conn.release();
+    await logActivity({
+      action: "Create",
+      targetType: "Device",
+      targetId: result.insertId,
+      targetName: name,
+      changes: `Name: ${name}`,
+      user: req.user,
+      deviceName: name,
+      ip: req.ip
+    });
     
     res.status(201).json({
       message: 'Device created successfully',
@@ -248,6 +249,7 @@ export const updateDevice = async (req, res) => {
       `UPDATE device SET ${updateFields.join(', ')} WHERE device_id = ?`,
       values
     );
+    conn.release();
     await logActivity({
       action: "Update",
       targetType: "Device",
@@ -258,7 +260,6 @@ export const updateDevice = async (req, res) => {
       deviceName: name || device.name,
       ip: req.ip
     });
-    conn.release();
     res.status(200).json({ message: 'Device updated successfully' });
   } catch (error) {
     console.error(error);
@@ -291,22 +292,21 @@ export const deleteDevice = async (req, res) => {
     
     // Delete device (cascade will handle sensor_device/control_device)
     await conn.query('DELETE FROM device WHERE device_id = ?', [deviceId]);
-        await logActivity({
-          action: "Delete",
-          targetType: "Device",
-          targetId: deviceId,
-          targetName: device.name,
-          changes: `Name: ${device.name} → ${name || device.name}`,
-          user: req.user,
-          deviceName: name || device.name,
-          ip: req.ip
-        });
     // Update zone device count
     await conn.query('UPDATE zone SET number_of_device = GREATEST(number_of_device - 1, 0) WHERE zone_id = ?', [device.zone_id]);
     
     await conn.commit();
     conn.release();
-    
+    await logActivity({
+      action: "Delete",
+      targetType: "Device",
+      targetId: deviceId,
+      targetName: device.name,
+      changes: `Deleted device: ${device.name}`,
+      user: req.user,
+      deviceName: device.name,
+      ip: req.ip
+    });
     res.status(200).json({ message: 'Device deleted successfully' });
   } catch (error) {
     if (conn) await conn.rollback();

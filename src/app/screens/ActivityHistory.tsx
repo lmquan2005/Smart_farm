@@ -7,6 +7,8 @@ import { History, User, Settings, Calendar, Filter, Shield, MapPin, HardDrive } 
 import { useAuth } from '../contexts/AuthContext';
 import { useFarmData } from '../contexts/FarmDataContext';
 import { useEffect } from 'react';
+import api, { getActivityLogsAPI } from '../services/api';
+import { toast } from 'react-toastify';
 import axios from 'axios';
 export function ActivityHistory() {
   const { user } = useAuth();
@@ -17,22 +19,27 @@ export function ActivityHistory() {
   const [filterAction, setFilterAction] = useState<string>('all');
 
   useEffect(() => {
-    setLoading(true);
-
-    axios.get("http://localhost:5001/api/activity-logs", {
-      params: {
-        type: filterType !== "all" ? filterType : undefined,
-        user: filterUser !== "all" ? filterUser : undefined,
-        action: filterAction !== "all" ? filterAction : undefined,
+    const fetchActivityLogs = async () => {
+      try {
+        setLoading(true);
+        const response = await getActivityLogsAPI();
+        setActivityLogs(response.data.data);
+      } catch (error) {
+        console.error('Error fetching activity logs:', error);
+        if (axios.isAxiosError(error)) {
+          toast.error(`Lỗi tải lịch sử hoạt động: ${error.response?.data?.message || error.message}`);
+        } else {
+          toast.error(`Lỗi tải lịch sử hoạt động: ${error instanceof Error ? error.message : 'Unknown error'}`);
+        }
+      } finally {
+        setLoading(false);
       }
-    })
-    .then(res => {
-      setActivityLogs(res.data.data || res.data);
-    })
-    .catch(err => console.error(err))
-    .finally(() => setLoading(false));
+    };
 
-  }, [filterType, filterUser, filterAction]);
+    fetchActivityLogs();
+  }, []);
+
+
   // Filter logs based on permissions and filters
   const filteredLogs = activityLogs.filter(log => {
     // Permission check - operators can only see logs from zones they're assigned to
