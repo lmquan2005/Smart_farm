@@ -3,7 +3,7 @@
 -- MySQL 8.0+
 -- ============================================================
  
-DROP DATABASE IF EXISTS farm_db; 
+DROP DATABASE farm_db; 
 CREATE DATABASE farm_db;
 USE farm_db; 
 
@@ -498,35 +498,45 @@ CREATE TABLE threshold_action (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
  
 -- ============================================================
--- 22. ACTIVITY_LOGS
--- ============================================================
-CREATE TABLE activity_logs (
-    id              INT             NOT NULL AUTO_INCREMENT,
-    action          VARCHAR(50)     NOT NULL,
-    target_type     VARCHAR(50)     NOT NULL,
-    target_id       INT             NULL,
-    target_name     VARCHAR(255)    NULL,
-    changes         TEXT            NULL,
-    user_id         INT             NOT NULL,
-    user_name       VARCHAR(150)    NOT NULL,
-    user_role       VARCHAR(50)     NOT NULL,
-    device_name     VARCHAR(150)    NULL,
-    zone_name       VARCHAR(100)    NULL,
-    ip_address      VARCHAR(45)     NULL,
-    timestamp       DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    PRIMARY KEY (id),
-    INDEX idx_al_user (user_id),
-    INDEX idx_al_target (target_type, target_id),
-    INDEX idx_al_timestamp (timestamp DESC),
-
-    CONSTRAINT fk_al_user FOREIGN KEY (user_id) REFERENCES `user`(user_id)
-        ON UPDATE CASCADE ON DELETE CASCADE
+CREATE TABLE IF NOT EXISTS system_logs (
+    log_id INT AUTO_INCREMENT PRIMARY KEY,
+    log_type VARCHAR(50),
+    device_id INT,
+    message TEXT,
+    metadata JSON,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ============================================================
+-- 2. Mồi dữ liệu cấu hình (Seed Data)
+-- Tắt kiểm tra khóa ngoại để nạp dữ liệu nhanh
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- Nạp Khu vực (Zone)
+INSERT IGNORE INTO zone (zone_id, name) VALUES (1, 'Khu vực Nông trại');
+
+-- Nạp Loại thiết bị (Cần cột code và category theo schema của bạn)
+INSERT IGNORE INTO device_type (device_type_id, name, code, category) 
+VALUES (1, 'YoloBit Gateway', 'YOLO_01', 'sensor');
+
+-- Nạp Thiết bị (Cần các cột zone_id, device_type_id, name)
+-- "device_id = 1" để khớp với code Python của bạn
+INSERT IGNORE INTO device (device_id, zone_id, device_type_id, name, connection_status) 
+VALUES (1, 1, 1, 'Trạm Gateway Chính', 'online');
+
+-- Đăng ký thiết bị vào bảng sensor_device
+INSERT IGNORE INTO sensor_device (device_id, read_interval_sec) VALUES (1, 30);
+
+-- 3. Nạp định nghĩa các loại cảm biến (Metric)
+-- Phải khớp với các Key 'T', 'H', 'S', 'L' gửi từ Python lên
+REPLACE INTO sensor_metric (sensor_metric_id, device_type_id, metric_key, display_name, unit) VALUES 
+(1, 1, 'T', 'Nhiệt độ', '°C'),
+(2, 1, 'H', 'Độ ẩm không khí', '%'),
+(3, 1, 'S', 'Độ ẩm đất', '%'),
+(4, 1, 'L', 'Ánh sáng', 'Lux');
+
 SET FOREIGN_KEY_CHECKS = 1;
 -- ============================================================
+ 
  
  
  

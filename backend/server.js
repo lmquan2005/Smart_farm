@@ -10,6 +10,7 @@ import deviceRoutes from './routes/deviceRoutes.js';
 import plantTypeRoutes from './routes/plantTypeRoutes.js'; 
 import permissionRoutes from './routes/permissionRoutes.js';
 import activityRoutes from './routes/activityRoutes.js';
+import sensorRoutes from './routes/sensorRoutes.js';
 dotenv.config(); 
 
 const app = express(); 
@@ -28,6 +29,7 @@ app.use('/api/zones', zoneRoutes);
 app.use('/api/devices', deviceRoutes);
 app.use('/api/plant-types', plantTypeRoutes);
 app.use('/api/permissions', permissionRoutes);
+app.use('/api/sensors',sensorRoutes);
 
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
