@@ -24,8 +24,13 @@ import { toast } from 'sonner';
 // ============================================================
 //  ✏️  ĐIỀN THÔNG TIN CỦA BẠN VÀO ĐÂY
 // ============================================================
+<<<<<<< HEAD
 const AIO_USERNAME = import.meta.env.VITE_AIO_USERNAME;
 const AIO_KEY      = import.meta.env.VITE_AIO_KEY;  // lấy tại io.adafruit.com → nút vàng "My Key"
+=======
+const AIO_USERNAME = "xamnhach";               // username Adafruit
+const AIO_KEY      = "aio_ybHl30sJ7mXIJIva1XZ0abwSelJ4";   // lấy tại io.adafruit.com → nút vàng "My Key"
+>>>>>>> oldrepo/main
 
 // Feed keys — phải khớp với tên feed trên Adafruit IO
 const FEEDS = {

@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { useState, useEffect } from 'react';
+=======
+import { useState } from 'react';
+>>>>>>> oldrepo/main
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { Badge } from '../components/ui/badge';
@@ -6,6 +10,7 @@ import { type ActivityLog } from '../data/farmData';
 import { History, User, Settings, Calendar, Filter, Shield, MapPin, HardDrive } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useFarmData } from '../contexts/FarmDataContext';
+<<<<<<< HEAD
 import api, { getActivityLogsAPI } from '../services/api';
 import { toast } from 'react-toastify';
 import axios from 'axios';
@@ -13,10 +18,17 @@ export function ActivityHistory() {
   const { user, userAccessibleZones } = useAuth();
   const [activityLogs, setActivityLogs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+=======
+
+export function ActivityHistory() {
+  const { user } = useAuth();
+  const { activityLogs } = useFarmData();
+>>>>>>> oldrepo/main
   const [filterType, setFilterType] = useState<string>('all');
   const [filterUser, setFilterUser] = useState<string>('all');
   const [filterAction, setFilterAction] = useState<string>('all');
 
+<<<<<<< HEAD
   useEffect(() => {
     const fetchActivityLogs = async () => {
       try {
@@ -51,6 +63,15 @@ export function ActivityHistory() {
     if (user?.user_type === 'operator') {
       const logZoneId = Number(log.zoneId);
       const hasZoneAccess = !log.zoneId || userAccessibleZones.includes(logZoneId);
+=======
+  // Filter logs based on permissions and filters
+  const filteredLogs = activityLogs.filter(log => {
+    // Permission check - operators can only see logs from zones they're assigned to
+    // Since we're using zone_permission table now, we just filter by zone access
+    if (user?.user_type === 'operator') {
+      // Only show logs from assigned zones
+      const hasZoneAccess = !log.zoneId || user.user_id; // For now trust the API permission check
+>>>>>>> oldrepo/main
       if (!hasZoneAccess) {
         return false;
       }
@@ -62,7 +83,11 @@ export function ActivityHistory() {
     }
 
     // User filter
+<<<<<<< HEAD
     if (filterUser !== 'all' && String(log.userId) !== filterUser) {
+=======
+    if (filterUser !== 'all' && log.userId !== filterUser) {
+>>>>>>> oldrepo/main
       return false;
     }
 
@@ -74,8 +99,13 @@ export function ActivityHistory() {
     return true;
   });
 
+<<<<<<< HEAD
   const uniqueUsers = Array.from(new Set(activityLogs.map(log => String(log.userId)))).map(userId => {
     const log = activityLogs.find(l => String(l.userId) === userId);
+=======
+  const uniqueUsers = Array.from(new Set(activityLogs.map(log => log.userId))).map(userId => {
+    const log = activityLogs.find(l => l.userId === userId);
+>>>>>>> oldrepo/main
     return { id: userId, name: log?.userName || '' };
   });
 
@@ -114,7 +144,11 @@ export function ActivityHistory() {
       <div>
         <h1 className="text-3xl font-bold">Lịch sử hoạt động</h1>
         <p className="text-gray-500 mt-1">
+<<<<<<< HEAD
           {user?.user_type === 'admin'
+=======
+          {user?.role === 'Admin'
+>>>>>>> oldrepo/main
             ? 'Xem tất cả hoạt động và thay đổi trong hệ thống'
             : 'Xem hoạt động trong các khu vực được gán'}
         </p>
@@ -151,12 +185,16 @@ export function ActivityHistory() {
             <div className="text-center">
               <p className="text-sm text-gray-600">Hôm nay</p>
               <p className="text-3xl font-bold text-orange-600 mt-1">
+<<<<<<< HEAD
                 {activityLogs.filter(log =>
                   typeof log.timestamp === "string" &&
                   (log.timestamp.includes('Just now') ||
                   log.timestamp.includes('minutes ago') ||
                   log.timestamp.includes('hour ago'))
                 ).length}
+=======
+                {activityLogs.filter(log => log.timestamp.includes('Just now') || log.timestamp.includes('minutes ago') || log.timestamp.includes('hour ago')).length}
+>>>>>>> oldrepo/main
               </p>
             </div>
           </CardContent>
@@ -199,7 +237,11 @@ export function ActivityHistory() {
                 <SelectContent>
                   <SelectItem value="all">Tất cả người dùng</SelectItem>
                   {uniqueUsers.map(u => (
+<<<<<<< HEAD
                     <SelectItem key={u.id} value={String(u.id)}>
+=======
+                    <SelectItem key={u.id} value={u.id}>
+>>>>>>> oldrepo/main
                       {u.name}
                     </SelectItem>
                   ))}

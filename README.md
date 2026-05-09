@@ -9,6 +9,7 @@
 
   Run `npm run dev` to start the development server.
   
+<<<<<<< HEAD
   Create 2 file .env in backend and iot-gate-way
     backend .env.example
       DB_HOST=localhost
@@ -24,3 +25,5 @@
       MQTT_PORT=1883
       MQTT_USERNAME=?
       MQTT_PASSWORD=?
+=======
+>>>>>>> oldrepo/main

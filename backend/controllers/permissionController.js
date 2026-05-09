@@ -1,5 +1,8 @@
 import pool from '../config/database.js';
+<<<<<<< HEAD
 import { logActivity } from '../services/logService.js';
+=======
+>>>>>>> oldrepo/main
 
 // GET all operators
 export const getOperators = async (req, res) => {
@@ -138,6 +141,7 @@ export const assignZoneToOperator = async (req, res) => {
     
     await conn.commit();
     conn.release();
+<<<<<<< HEAD
 
     await logActivity({
       action: 'Assign',
@@ -149,6 +153,8 @@ export const assignZoneToOperator = async (req, res) => {
       zoneName: zones[0].name,
       ip: req.ip
     });
+=======
+>>>>>>> oldrepo/main
     
     res.status(201).json({ message: 'Operator assigned to zone successfully' });
   } catch (error) {
@@ -167,6 +173,7 @@ export const revokeZoneFromOperator = async (req, res) => {
   try {
     const conn = await pool.getConnection();
     
+<<<<<<< HEAD
     const [operators] = await conn.query(
       'SELECT user_name FROM user WHERE user_id = ?',
       [operatorId]
@@ -176,6 +183,8 @@ export const revokeZoneFromOperator = async (req, res) => {
       [zoneId]
     );
 
+=======
+>>>>>>> oldrepo/main
     const [result] = await conn.query(
       'DELETE FROM zone_permission WHERE zone_id = ? AND user_id = ?',
       [zoneId, operatorId]
@@ -186,6 +195,7 @@ export const revokeZoneFromOperator = async (req, res) => {
     if (result.affectedRows === 0) {
       return res.status(404).json({ error: 'Permission not found' });
     }
+<<<<<<< HEAD
 
     await logActivity({
       action: 'Delete',
@@ -197,6 +207,8 @@ export const revokeZoneFromOperator = async (req, res) => {
       zoneName: zones[0]?.name || null,
       ip: req.ip
     });
+=======
+>>>>>>> oldrepo/main
     
     res.status(200).json({ message: 'Operator removed from zone successfully' });
   } catch (error) {
@@ -212,11 +224,14 @@ export const revokeAllZonesFromOperator = async (req, res) => {
   try {
     const conn = await pool.getConnection();
     
+<<<<<<< HEAD
     const [operators] = await conn.query(
       'SELECT user_name FROM user WHERE user_id = ?',
       [operatorId]
     );
 
+=======
+>>>>>>> oldrepo/main
     const [result] = await conn.query(
       'DELETE FROM zone_permission WHERE user_id = ?',
       [operatorId]
@@ -224,6 +239,7 @@ export const revokeAllZonesFromOperator = async (req, res) => {
     
     conn.release();
     
+<<<<<<< HEAD
     await logActivity({
       action: 'Delete',
       targetType: 'Zone Assignment',
@@ -234,6 +250,8 @@ export const revokeAllZonesFromOperator = async (req, res) => {
       ip: req.ip
     });
 
+=======
+>>>>>>> oldrepo/main
     res.status(200).json({ 
       message: 'All zone permissions revoked', 
       removedCount: result.affectedRows 
@@ -292,6 +310,7 @@ export const batchAssignZones = async (req, res) => {
     
     await conn.commit();
     conn.release();
+<<<<<<< HEAD
 
     await logActivity({
       action: 'Assign',
@@ -302,6 +321,8 @@ export const batchAssignZones = async (req, res) => {
       user: req.user,
       ip: req.ip
     });
+=======
+>>>>>>> oldrepo/main
     
     res.status(200).json({ 
       message: 'Zones assigned to operator', 

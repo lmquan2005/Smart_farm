@@ -3,7 +3,11 @@
 -- MySQL 8.0+
 -- ============================================================
  
+<<<<<<< HEAD
 DROP DATABASE farm_db; 
+=======
+DROP DATABASE IF EXISTS farm_db; 
+>>>>>>> oldrepo/main
 CREATE DATABASE farm_db;
 USE farm_db; 
 
@@ -498,6 +502,7 @@ CREATE TABLE threshold_action (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
  
 -- ============================================================
+<<<<<<< HEAD
 CREATE TABLE IF NOT EXISTS system_logs (
     log_id INT AUTO_INCREMENT PRIMARY KEY,
     log_type VARCHAR(50),
@@ -534,10 +539,15 @@ REPLACE INTO sensor_metric (sensor_metric_id, device_type_id, metric_key, displa
 (3, 1, 'S', 'Độ ẩm đất', '%'),
 (4, 1, 'L', 'Ánh sáng', 'Lux');
 
+=======
+>>>>>>> oldrepo/main
 SET FOREIGN_KEY_CHECKS = 1;
 -- ============================================================
  
  
  
+<<<<<<< HEAD
  
+=======
+>>>>>>> oldrepo/main
  
